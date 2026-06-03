@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>X Video Sentinel • Private Video Originality Checker</title>
+    <meta name="description" content="Client-side video originality checker with real perceptual hashing and personal corpus. 100% private. Built for X creators.">
+    <meta property="og:title" content="X Video Sentinel">
+    <meta property="og:description" content="Check if your video has circulated before — with real local perceptual hashing and your own private reference library.">
+    <meta property="og:image" content="https://picsum.photos/id/1015/1200/630">
+    <meta property="og:type" content="website">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+        
+        body { font-family: 'Inter', system_ui, sans-serif; }
+        .font-display { font-family: 'Space Grotesk', 'Inter', system_ui, sans-serif; font-weight: 600; }
+        
+        .feature-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+        
+        .stat-number {
+            font-variant-numeric: tabular-nums;
+        }
+    </style>
+</head>
+<body class="bg-[#0a0a0a] text-[#e7e9ea]">
+    <!-- Navigation -->
+    <nav class="border-b border-white/10 bg-black/60 backdrop-blur-xl sticky top-0 z-50">
+        <div class="max-w-screen-xl mx-auto px-6 py-5 flex items-center justify-between">
+            <div class="flex items-center gap-x-3">
+                <div class="flex items-center gap-x-2.5">
+                    <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center">
+                        <i class="fa-solid fa-shield-halved text-black text-2xl"></i>
+                    </div>
+                    <span class="font-display text-2xl tracking-tighter font-semibold">X Video Sentinel</span>
+                </div>
+                <span class="px-3 py-1 text-xs rounded-full bg-emerald-500/10 text-emerald-400 font-mono tracking-wider">v1.3</span>
+            </div>
+            
+            <div class="flex items-center gap-x-4">
+                <a href="https://x.com/i/status/2061917309426618593" target="_blank" 
+                   class="text-sm text-white/60 hover:text-white transition-colors flex items-center gap-x-1.5">
+                    <i class="fa-brands fa-x-twitter"></i>
+                    <span class="hidden sm:inline">Origin Thread</span>
+                </a>
+                <a href="x-video-sentinel-v1.3.html" 
+                   class="px-6 py-2.5 rounded-3xl bg-white text-black text-sm font-semibold flex items-center gap-x-2 hover:bg-white/90 transition-all active:scale-[0.985]">
+                    <span>Launch Tool</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <div class="max-w-screen-xl mx-auto px-6 pt-16 pb-20">
+        <div class="max-w-3xl">
+            <div class="inline-flex items-center gap-x-2 px-4 py-1.5 rounded-3xl bg-emerald-500/10 border border-emerald-400/30 mb-6">
+                <span class="text-emerald-400"><i class="fa-solid fa-microchip fa-sm"></i></span>
+                <span class="text-xs font-semibold tracking-[1.5px] text-emerald-400">REAL PERCEPTUAL HASHING + PERSONAL CORPUS</span>
+            </div>
+            
+            <h1 class="font-display text-7xl tracking-tighter leading-none mb-6">
+                Know before you post.<br>
+                <span class="text-white/30">Privately.</span>
+            </h1>
+            
+            <p class="text-2xl text-white/70 max-w-xl mb-10">
+                A 100% client-side tool that computes real perceptual fingerprints and lets you build your own private reference library of videos.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4">
+                <a href="x-video-sentinel-v1.3.html" 
+                   class="inline-flex items-center justify-center gap-x-3 bg-gradient-to-r from-emerald-400 to-cyan-500 hover:from-emerald-300 hover:to-cyan-400 transition-all text-black font-semibold text-lg px-10 py-4 rounded-3xl shadow-xl shadow-emerald-500/30 active:scale-[0.985]">
+                    <span>Launch X Video Sentinel</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                
+                <a href="#how-it-works" 
+                   class="inline-flex items-center justify-center gap-x-3 px-8 py-4 rounded-3xl border border-white/20 hover:bg-white/5 text-white/90 font-medium transition-colors">
+                    How it works
+                </a>
+            </div>
+            
+            <div class="mt-8 flex items-center gap-x-8 text-sm text-white/50">
+                <div class="flex items-center gap-x-2">
+                    <i class="fa-solid fa-shield-halved text-emerald-400"></i>
+                    <span>100% Local • No data leaves your browser</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trust / Stats -->
+    <div class="border-y border-white/10 bg-black/40">
+        <div class="max-w-screen-xl mx-auto px-6 py-8 grid grid-cols-2 md:grid-cols-4 gap-y-8">
+            <div>
+                <div class="text-4xl font-semibold tracking-tighter stat-number">v1.3</div>
+                <div class="text-white/50 text-sm mt-1">Real dHash + Personal Corpus</div>
+            </div>
+            <div>
+                <div class="text-4xl font-semibold tracking-tighter">100%</div>
+                <div class="text-white/50 text-sm mt-1">Client-side processing</div>
+            </div>
+            <div>
+                <div class="text-4xl font-semibold tracking-tighter">Private</div>
+                <div class="text-white/50 text-sm mt-1">Your corpus stays in your browser</div>
+            </div>
+            <div>
+                <div class="text-4xl font-semibold tracking-tighter">Free</div>
+                <div class="text-white/50 text-sm mt-1">Open tool for X creators</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features -->
+    <div id="how-it-works" class="max-w-screen-xl mx-auto px-6 py-20">
+        <div class="text-center mb-14">
+            <div class="section-header text-emerald-400 mb-3">BUILT FOR CREATORS WHO CARE ABOUT ORIGINALITY</div>
+            <h2 class="font-display text-5xl tracking-tighter">How it actually works</h2>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="feature-card glass rounded-3xl p-8 border border-white/10">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-fingerprint text-emerald-400 text-3xl"></i>
+                </div>
+                <h3 class="text-2xl font-semibold tracking-tight mb-3">Real Perceptual Hashing</h3>
+                <p class="text-white/60 leading-relaxed">Extracts frames from your video and computes a real 64-bit difference hash (dHash) locally using Canvas. No simulation.</p>
+            </div>
+            
+            <div class="feature-card glass rounded-3xl p-8 border border-white/10">
+                <div class="w-12 h-12 rounded-2xl bg-blue-500/10 flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-database text-blue-400 text-3xl"></i>
+                </div>
+                <h3 class="text-2xl font-semibold tracking-tight mb-3">Your Personal Corpus</h3>
+                <p class="text-white/60 leading-relaxed">Save videos you’ve analyzed to your private IndexedDB library. Future scans automatically check against videos <strong>you</strong> care about.</p>
+            </div>
+            
+            <div class="feature-card glass rounded-3xl p-8 border border-white/10">
+                <div class="w-12 h-12 rounded-2xl bg-amber-500/10 flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-shield-halved text-amber-400 text-3xl"></i>
+                </div>
+                <h3 class="text-2xl font-semibold tracking-tight mb-3">Private by Design</h3>
+                <p class="text-white/60 leading-relaxed">Everything runs in your browser. Your perceptual hashes and corpus never leave your device. Export your corpus anytime for backup.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Origin -->
+    <div class="max-w-screen-xl mx-auto px-6 pb-20">
+        <div class="glass rounded-3xl p-10 border border-white/10 max-w-3xl">
+            <div class="flex items-start gap-x-4">
+                <i class="fa-brands fa-x-twitter text-3xl text-white/40 mt-1"></i>
+                <div>
+                    <div class="font-semibold text-lg">Built from real creator feedback</div>
+                    <p class="text-white/60 mt-2 leading-relaxed">
+                        In June 2026, X strengthened video originality enforcement. Many creators raised a fair concern: there was no practical way to know if content they were bringing from other platforms had already circulated on 𝕏.
+                    </p>
+                    <p class="text-white/60 mt-3">
+                        This tool is a direct, evidence-based response to that gap — built independently and grounded in the actual discussion.
+                    </p>
+                    <a href="https://x.com/i/status/2061917309426618593" target="_blank" class="inline-flex items-center gap-x-2 text-sm text-emerald-400 hover:text-emerald-300 mt-4">
+                        Read the original thread <i class="fa-solid fa-arrow-up-right-from-square fa-sm"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="border-t border-white/10 bg-black/60">
+        <div class="max-w-screen-xl mx-auto px-6 py-16 text-center">
+            <h2 class="font-display text-5xl tracking-tighter mb-4">Ready to check your videos?</h2>
+            <p class="text-white/60 max-w-md mx-auto mb-8">Launch the tool and start building your private reference library today.</p>
+            
+            <a href="x-video-sentinel-v1.3.html" 
+               class="inline-flex items-center justify-center gap-x-3 bg-white text-black font-semibold text-lg px-10 py-4 rounded-3xl hover:bg-white/90 transition-all active:scale-[0.985]">
+                Launch X Video Sentinel v1.3
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            
+            <div class="mt-6 text-xs text-white/40">
+                Works in Chrome, Firefox, Safari, and Edge • No installation required
+            </div>
+        </div>
+    </div>
+
+    <footer class="border-t border-white/10 py-10 text-center text-xs text-white/40">
+        <div class="max-w-screen-xl mx-auto px-6">
+            X Video Sentinel v1.3 • Built with AOS principles • Evidence-first • Local-first • Not affiliated with X Corp
+        </div>
+    </footer>
+</body>
+</html>
